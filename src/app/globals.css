@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --crop: #15181B; }
+
+body { @apply bg-paper text-ink font-body antialiased; }
+:focus-visible { outline: 2px solid #0A4DFF; outline-offset: 3px; }
+
+/* Crop marks: the corner ticks printers use to trim a sheet. Used on product tiles. */
+.crop-marks {
+  --m: 10px; --t: 1.5px;
+  background:
+    linear-gradient(var(--crop), var(--crop)) top left / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) top left / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) top right / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) top right / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) bottom left / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) bottom left / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) bottom right / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) bottom right / var(--t) var(--m) no-repeat;
+}
+.tile { transition: transform 160ms ease, background-color 160ms ease; }
+.tile:hover { transform: translateY(-3px); @apply bg-signal-tint; }
+.tile:hover .crop-marks { --m: 16px; }
+.price-num { font-variant-numeric: tabular-nums; transition: opacity 120ms; }
+
+@media (prefers-reduced-motion: reduce) { .tile, .price-num { transition: none; } .tile:hover { transform: none; } }
+
+/* Designer fonts: the SAME files the server uses to render print artwork. */
+@font-face { font-family: "DHSans"; src: url("/fonts/DejaVuSans.ttf"); font-weight: 400; }
+@font-face { font-family: "DHSans"; src: url("/fonts/DejaVuSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "DHSerif"; src: url("/fonts/DejaVuSerif.ttf"); font-weight: 400; }
+@font-face { font-family: "DHSerif"; src: url("/fonts/DejaVuSerif-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "DHMono"; src: url("/fonts/DejaVuSansMono.ttf"); font-weight: 400; }
+@font-face { font-family: "DHMono"; src: url("/fonts/DejaVuSansMono-Bold.ttf"); font-weight: 700; }
